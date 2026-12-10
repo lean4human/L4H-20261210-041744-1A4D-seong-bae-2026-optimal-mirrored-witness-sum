@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The dimension d = 3 is included. Local dimensions 0, 1 and 2 and unequal pairs of local dimensions lie outside the quantifier.",
+      "clause": "equal-local-dimension",
+      "conclusion": "The existential witnesses must be provided in the same tensor-product space for each dimension satisfying the guard.",
+      "definitions": "Each factor has basis Fin d and the matrix has rows and columns indexed by ordered pairs from the two bases.",
+      "dependencies": "Finite-dimensional tensor product operators are presented as complex matrices in the product basis, using only Mathlib.",
+      "hypotheses": "The guard 3 ≤ d is the sole dimension hypothesis, and W and M may depend on d.",
+      "nonvacuity": "The implication applies already at d = 3, so the dimension guard cannot make the entire universal assertion vacuous.",
+      "quantifiers": "The registered proposition quantifies over each natural d at least three before it chooses the two matrices W and M.",
+      "scope_and_credit": "TrureTuring issue #20970 fixes the universal equal-dimension formulation. The paper poses the generalized mirroring existence question in §VI item 2.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A zero trace pairing is outside the detection set, and zero fails the trace-one condition.",
+      "clause": "density-and-detection",
+      "conclusion": "For Hermitian A and ρ, the trace of their product is real by conjugation and trace cyclicity. Taking its real part expresses the paper’s sign condition.",
+      "definitions": "The conjunction encodes positive semidefiniteness and trace one together with a strict negative real trace pairing.",
+      "dependencies": "Mathlib supplies complex matrices, positive semidefiniteness, matrix multiplication, trace and the real-part map.",
+      "hypotheses": "Every use of Detects in a positive position requires a normalized positive semidefinite state as part of that same predicate.",
+      "nonvacuity": "The witness predicate explicitly requires a detected density matrix. Block positivity excludes separable states from its negative trace set.",
+      "quantifiers": "The predicate takes an operator A and a candidate state ρ in one common dimension. The main target quantifies existentially over detected states.",
+      "scope_and_credit": "The state normalization appears in the arXiv v2 introduction, the trace sign in Eq. (1) on p. 2, and the detection-set notation in the §II preamble.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A zero local vector gives expectation zero. For nonzero vectors, converting to unit vectors introduces a positive squared-norm factor.",
+      "clause": "block-positivity",
+      "conclusion": "Nonnegativity on product vectors is equivalent to nonnegativity on separable states by normalization, spectral decomposition and convexity.",
+      "definitions": "The vector v has coordinate x_i y_j. The starred dot product is the quadratic expectation of A at v.",
+      "dependencies": "The Mathlib complex order and its conjugation, dot-product and matrix-vector operations express nonnegative Hermitian expectation.",
+      "hypotheses": "All operators tested in witnesshood or after positive subtraction are Hermitian, so the quadratic expectation is real.",
+      "nonvacuity": "Testing all product vectors includes every pure product state, and the definition of witness also requires a strict negative pairing on a density matrix.",
+      "quantifiers": "The test ranges over every pair of complex local vectors x and y, independently and with arbitrary norms.",
+      "scope_and_credit": "The paper states separable-state nonnegativity in Eq. (1) on p. 2 and immediately after Eq. (79) on p. 20. The product-vector test expresses that condition.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A positive semidefinite A and the zero operator cannot provide the required negative trace pairing on a density matrix.",
+      "clause": "witnesshood",
+      "conclusion": "Every optimality assertion includes witnesshood, so proving the sum optimal also establishes that it is a witness.",
+      "definitions": "A.IsHermitian, the product expectation test and negative trace pairing with a density matrix form the three witness conditions.",
+      "dependencies": "Hermiticity comes from Mathlib and the remaining two conditions use the frozen block-positivity and detection predicates.",
+      "hypotheses": "This conjunction is a required component of optimality for each of the three operators in the conclusion.",
+      "nonvacuity": "The detected-state existential prevents Hermiticity and nonnegativity from admitting a density-positive operator as a witness.",
+      "quantifiers": "Each invocation with A equal to W, M or their sum requires an existential state ρ in its own detection set.",
+      "scope_and_credit": "Eq. (1) on p. 2 describes the Hermitian observable’s opposite sign conditions on a detected and on every separable state.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "ε = 0 and P = 0 are excluded because those choices leave the original witness and its block positivity intact.",
+      "clause": "optimality",
+      "conclusion": "Every such subtraction must break block positivity. Subtraction preserves Hermiticity and retains strict negativity at an already detected state because tr(Pρ) ≥ 0.",
+      "definitions": "The positive scalar is cast to ℂ to multiply P and the resulting operator is subtracted from A.",
+      "dependencies": "The source dictionary uses nonnegative trace pairing of two positive semidefinite matrices. The Lean predicate uses Mathlib real scalar action and matrix subtraction.",
+      "hypotheses": "ε > 0, P positive semidefinite and P ≠ 0 are the antecedents of the test. The parent definition includes witnesshood of A.",
+      "nonvacuity": "The quantifier has eligible tests in every d ≥ 3, for instance ε = 1 and the identity matrix P.",
+      "quantifiers": "For each witness A, the target tests every strictly positive real ε and every nonzero positive semidefinite matrix P of the same size.",
+      "scope_and_credit": "Eq. (16) and the following text on p. 6 describe positive subtraction and optimality. The adjacent extremality condition concerns a different subtraction test.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The witness definition requires a negative pairing for the sum. A nonnegative scalar identity has nonnegative trace pairing with every density matrix.",
+      "clause": "generalized-connection",
+      "conclusion": "The affirmative target proves optimality of the connecting sum in addition to optimality of the summands.",
+      "definitions": "The frozen claim represents the connecting operator K directly by the matrix expression W + M.",
+      "dependencies": "The connecting relation uses ordinary matrix addition and the same frozen optimality predicate as each summand.",
+      "hypotheses": "Both summands must be optimal witnesses and all detection-set conditions refer to these same summands.",
+      "nonvacuity": "The common detected state also has negative pairing with the sum by trace linearity, consistent with the witness condition for K.",
+      "quantifiers": "The same two witnesses chosen for each dimension occur in all three optimality assertions.",
+      "scope_and_credit": "Eq. (79) on p. 20 defines generalized mirroring and §VI item 2 asks whether its connecting witness can be optimal. The paper’s example supplies witnesshood of K.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero trace pairing counts as failure of detection at a density matrix. The two differences and the intersection are disjoint, so their witnesses are distinct.",
+      "clause": "detection-differences-and-overlap",
+      "conclusion": "The pair of nonempty differences proves incomparability, and the nonempty intersection proves overlap. Lean asserts all three jointly.",
+      "definitions": "The differences mean detection by one operator and failure of detection by the other. The intersection means detection by both.",
+      "dependencies": "These are direct pointwise applications of the frozen detection predicate, existential quantification, conjunction and negation.",
+      "hypotheses": "In a difference clause the positive detection conjunct already ensures that the state is a density matrix, regardless of the negative conjunct.",
+      "nonvacuity": "The two differences exclude identical detection sets, including the case of positively proportional operators. The common-state condition excludes disjoint detection sets.",
+      "quantifiers": "There are three separate existential state binders. The intersection clause tests both detectors on the same state.",
+      "scope_and_credit": "Eq. (80) on p. 20 displays overlap in the generalized setting and Fig. 11 illustrates exclusive and common detections. Issue #20970 requires all three nonempty regions.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "2e6a97ad7ca5fc00be8647cd7a8a6b8961933a1d0e2bde1cd2cedb8745e94768",
+  "repository": "lean4human/L4H-20261210-041744-1A4D-seong-bae-2026-optimal-mirrored-witness-sum",
+  "reviewer_operation": "site-review-0D_ZEnT4uuDrYcrXoV_c4-jmL2TniMyA5LlBmOF2c5s",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen README states the complete registered formulation of arXiv:2510.06863v2 §VI item 2. The audit covers each domain and quantifier, density and detection, block positivity, witnesshood, positive-subtraction optimality, the sum relation and all three detection regions. The dimension guard and detection refinements are credited to the TrureTuring #20970 registration. The paper’s other numbered questions and special classes of witnesses fall outside this target.",
+  "source_digest": "edb0fe5bab06d2158cb0585b4d4c81c77686bb7e2a6aa07b0b3b4491b6ff9ff7",
+  "target_id": "proposition"
+}

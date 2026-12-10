@@ -1,0 +1,115 @@
+{
+  "clauses": [
+    {
+      "excerpt": "In the following formulation, the local dimensions are equal and the detection sets must overlap while each has a state outside the other. Prove or disprove that for every integer $d\\ge 3$ there are entanglement witnesses $W$ and $M$ on $\\mathbb{C}^d\\otimes\\mathbb{C}^d$",
+      "id": "equal-local-dimension",
+      "lean_fragment": "  ∀ d : ℕ, 3 ≤ d →\n    ∃ W M : Matrix (Fin d × Fin d) (Fin d × Fin d) ℂ,",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A density matrix is a positive semidefinite operator of trace one. An operator $A$ is block-positive if $\\langle x\\otimes y,A(x\\otimes y)\\rangle\\ge 0$ for all $x,y\\in\\mathbb{C}^d$. Its detection set $D_A$ consists of the density matrices $\\rho$ with $\\operatorname{Re}\\operatorname{tr}(A\\rho)<0$.",
+      "id": "density-and-detection",
+      "lean_fragment": "def mirroredWitnessDetects {d : ℕ}\n    (A ρ : Matrix (Fin d × Fin d) (Fin d × Fin d) ℂ) : Prop :=\n  (ρ.PosSemidef ∧ ρ.trace = 1) ∧ (A * ρ).trace.re < 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "An operator $A$ is block-positive if $\\langle x\\otimes y,A(x\\otimes y)\\rangle\\ge 0$ for all $x,y\\in\\mathbb{C}^d$.",
+      "id": "block-positivity",
+      "lean_fragment": "def mirroredWitnessBlockPositive {d : ℕ}\n    (A : Matrix (Fin d × Fin d) (Fin d × Fin d) ℂ) : Prop :=\n  ∀ x y : Fin d → ℂ,\n    let v : Fin d × Fin d → ℂ := fun ij => x ij.1 * y ij.2\n    0 ≤ star v ⬝ᵥ (A *ᵥ v)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "An entanglement witness $A$ is Hermitian and block-positive and has $D_A\\ne\\varnothing$.",
+      "id": "witnesshood",
+      "lean_fragment": "(A.IsHermitian ∧ mirroredWitnessBlockPositive A ∧ ∃ ρ, mirroredWitnessDetects A ρ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "It is optimal if for every real $\\varepsilon>0$ and every nonzero positive semidefinite operator $P$ on the same space, $A-\\varepsilon P$ fails to be block-positive.",
+      "id": "optimality",
+      "lean_fragment": "    ∀ ε : ℝ, 0 < ε →\n      ∀ P, P.PosSemidef → P ≠ 0 → ¬ mirroredWitnessBlockPositive (A - (ε : ℂ) • P)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "such that $W$, $M$ and $K=W+M$ are all optimal and",
+      "id": "generalized-connection",
+      "lean_fragment": "isOptimalMirroredWitness W ∧ isOptimalMirroredWitness M ∧\n      isOptimalMirroredWitness (W + M)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$D_W\\setminus D_M\\ne\\varnothing,\\qquad D_M\\setminus D_W\\ne\\varnothing,\\qquad D_W\\cap D_M\\ne\\varnothing.$$",
+      "id": "detection-differences-and-overlap",
+      "lean_fragment": "      (∃ ρ, mirroredWitnessDetects W ρ ∧ ¬ mirroredWitnessDetects M ρ) ∧\n      (∃ ρ, mirroredWitnessDetects M ρ ∧ ¬ mirroredWitnessDetects W ρ) ∧\n      (∃ ρ, mirroredWitnessDetects W ρ ∧ mirroredWitnessDetects M ρ)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-f8b1d1eb4b13666f106604d93f58efbb79debcb1",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target fixes the positive-subtraction criterion and the three detection regions, asking for a pair in each common local dimension d of at least three.",
+      "credit": "Seong, Bera, Hiesmayr, Chruściński and Bae pose §VI item 2 in arXiv:2510.06863v2. TrureTuring issue #20970 fixes the scope, and its pinned MirroredOptimalWitnessSum.result proves this formulation.",
+      "motivation": "Generalized mirroring asks whether two optimal witnesses with incomparable, overlapping detection sets can add to an optimal connecting witness.",
+      "statement": "Seong et al. ask whether two optimal entanglement witnesses can be mirrored through a third optimal witness. In the following formulation, the local dimensions are equal and the detection sets must overlap while each has a state outside the other. Prove or disprove that for every integer $d\\ge 3$ there are entanglement witnesses $W$ and $M$ on $\\mathbb{C}^d\\otimes\\mathbb{C}^d$ such that $W$, $M$ and $K=W+M$ are all optimal and\n\n$$D_W\\setminus D_M\\ne\\varnothing,\\qquad D_M\\setminus D_W\\ne\\varnothing,\\qquad D_W\\cap D_M\\ne\\varnothing.$$",
+      "title": "Seong et al.’s question on an optimal sum of mirrored entanglement witnesses"
+    },
+    "zh": {
+      "contribution": "Lean 目标以正半定减项刻画最优性，要求在每个共同局部维数至少为三的空间找到一对见证算符，使其和最优，且两个差集和交集均非空。",
+      "credit": "Seong、Bera、Hiesmayr、Chruściński 和 Bae 在 arXiv:2510.06863v2 第 VI 节第 2 项提出问题。TrureTuring 第 20970 号议题登记本题的精确范围，固定声明 MirroredOptimalWitnessSum.result 证明该版本。",
+      "motivation": "广义镜像允许一对最优纠缠见证算符各自检测对方未检测到的态，并共同检测某些态。本题问两者的连接算符能否也达到最优。",
+      "statement": "Seong 等人问，两个最优纠缠见证算符能否通过第三个最优见证算符互为镜像。本题取两个局部空间维数相同，并要求两个检测集合有交集，且各自都有对方未检测到的态。证明或否证：对每个整数 $d\\ge 3$，在 $\\mathbb{C}^d\\otimes\\mathbb{C}^d$ 上都存在纠缠见证算符 $W$ 和 $M$，使得 $W$、$M$ 和 $K=W+M$ 均为最优，并且\n\n$$D_W\\setminus D_M\\ne\\varnothing,\\qquad D_M\\setminus D_W\\ne\\varnothing,\\qquad D_W\\cap D_M\\ne\\varnothing.$$",
+      "title": "Seong 等人关于镜像纠缠见证算符之和是否最优的问题"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-041744-1A4D-seong-bae-2026-optimal-mirrored-witness-sum",
+  "review_scope": {
+    "boundary_cases": "The first included dimension is 3. Differences use strict negative detection, so zero pairing is undetected. Density matrices have trace one, and positive subtraction excludes both zero scalar and zero matrix.",
+    "correspondence": {
+      "conclusion": "For each d ≥ 3 the target asks for W and M such that W, M and W + M are witnesses optimal under positive subtraction, and all three detection regions are nonempty.",
+      "correspondence": "The Lean matrix indices use the two tensor factors, the three optimality predicates share their definition, and the two difference clauses and the intersection clause are pointwise translations of the three nonempty sets.",
+      "definitions": "Eq. (1) gives Hermiticity and trace sign tests. The finite-dimensional product-vector test expresses separable-state nonnegativity. Density matrices are positive semidefinite of trace one, and Eq. (16) supplies the positive-subtraction criterion for optimality.",
+      "hypotheses": "The registered formulation uses two equal finite local complex dimensions with d ≥ 3. The pair must have incomparable, overlapping detection sets. Positive subtraction uses a strictly positive real scalar and a nonzero positive semidefinite operator.",
+      "reviewer": "site-review-0D_ZEnT4uuDrYcrXoV_c4-jmL2TniMyA5LlBmOF2c5s",
+      "scope": "Issue #20970 fixes the stronger uniform existence formulation. Its affirmative result answers the qualitative existence in item 2 for generalized mirroring. Fig. 11 motivates the detection regions, and the example in §V supplies witnesshood for its connecting sum.",
+      "source_statement": "In arXiv:2510.06863v2 §VI item 2, p. 21, Seong et al. ask whether two optimal entanglement witnesses can have another optimal witness as their generalized mirror connector in Eq. (79), p. 20."
+    },
+    "dependencies": "The frozen target imports Mathlib and spells out its own witness predicates. The source audit interprets the complex order on Hermitian expectations and uses the finite-dimensional convex description of separability. The fixed upstream theorem is used separately for the proof PR.",
+    "domains": "The finite complex space uses Fin d × Fin d as basis index. Local vectors are arbitrary functions Fin d → ℂ, d is natural, and the positive subtraction parameter is real.",
+    "nonvacuity": "At d = 3 and above the required pair must exist. Each witness detects a genuine density matrix, the three regions need explicit state witnesses, and the identity provides a nonzero eligible positive subtraction in every included dimension.",
+    "preparer": "site-publication-f8b1d1eb4b13666f106604d93f58efbb79debcb1",
+    "reviewer": "site-review-0D_ZEnT4uuDrYcrXoV_c4-jmL2TniMyA5LlBmOF2c5s",
+    "source_sha256": "edb0fe5bab06d2158cb0585b4d4c81c77686bb7e2a6aa07b0b3b4491b6ff9ff7",
+    "target_digest": "484e0517a26bbd26fb82f9b9822520aa0fbfca37e78bbd75bde61366ceca209f"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Jiheon Seong",
+      "Anindita Bera",
+      "Beatrix C. Hiesmayr",
+      "Dariusz Chruściński",
+      "Joonwoo Bae"
+    ],
+    "locator": "arXiv:2510.06863v2, §VI, “Open problems”, item 2, printed and PDF p. 21, referring to §V, Eq. (79), p. 20.",
+    "path": "README.md",
+    "prior_credit": "Seong, Bera, Hiesmayr, Chruściński and Bae introduce generalized mirroring in §V and give optimal witnesses with a common detected state whose sum is a witness. In §VI, item 2 they ask if the connecting witness can also be optimal. TrureTuring issue #20970 registers the equal-local-dimension formulation for every d ≥ 3 with incomparable and overlapping detection sets. The fixed MirroredOptimalWitnessSum.result proves this full formulation.",
+    "revision": "f8b1d1eb4b13666f106604d93f58efbb79debcb1",
+    "sha256": "edb0fe5bab06d2158cb0585b4d4c81c77686bb7e2a6aa07b0b3b4491b6ff9ff7"
+  },
+  "source_digest": "edb0fe5bab06d2158cb0585b4d4c81c77686bb7e2a6aa07b0b3b4491b6ff9ff7",
+  "sources": {
+    "README.md": {
+      "sha256": "edb0fe5bab06d2158cb0585b4d4c81c77686bb7e2a6aa07b0b3b4491b6ff9ff7"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen Matrix\nopen scoped ComplexOrder\n\n/-- Block positivity means nonnegative expectation on every product vector. -/\ndef mirroredWitnessBlockPositive {d : ℕ}\n    (A : Matrix (Fin d × Fin d) (Fin d × Fin d) ℂ) : Prop :=\n  ∀ x y : Fin d → ℂ,\n    let v : Fin d × Fin d → ℂ := fun ij => x ij.1 * y ij.2\n    0 ≤ star v ⬝ᵥ (A *ᵥ v)\n\n/-- A detected state is a density matrix with strictly negative expectation. -/\ndef mirroredWitnessDetects {d : ℕ}\n    (A ρ : Matrix (Fin d × Fin d) (Fin d × Fin d) ℂ) : Prop :=\n  (ρ.PosSemidef ∧ ρ.trace = 1) ∧ (A * ρ).trace.re < 0\n\n/-- Subtracting any nonzero positive semidefinite matrix from an optimal witness\nbreaks block positivity. -/\ndef isOptimalMirroredWitness {d : ℕ}\n    (A : Matrix (Fin d × Fin d) (Fin d × Fin d) ℂ) : Prop :=\n  (A.IsHermitian ∧ mirroredWitnessBlockPositive A ∧ ∃ ρ, mirroredWitnessDetects A ρ) ∧\n    ∀ ε : ℝ, 0 < ε →\n      ∀ P, P.PosSemidef → P ≠ 0 → ¬ mirroredWitnessBlockPositive (A - (ε : ℂ) • P)\n\n/-- Seong et al., arXiv:2510.06863v2, item 2 in Open problems, in the\nequal local dimension formulation with incomparable, overlapping detection sets. -/\ndef wishpool_target_prop : Prop :=\n  ∀ d : ℕ, 3 ≤ d →\n    ∃ W M : Matrix (Fin d × Fin d) (Fin d × Fin d) ℂ,\n      isOptimalMirroredWitness W ∧ isOptimalMirroredWitness M ∧\n      isOptimalMirroredWitness (W + M) ∧\n      (∃ ρ, mirroredWitnessDetects W ρ ∧ ¬ mirroredWitnessDetects M ρ) ∧\n      (∃ ρ, mirroredWitnessDetects M ρ ∧ ¬ mirroredWitnessDetects W ρ) ∧\n      (∃ ρ, mirroredWitnessDetects W ρ ∧ mirroredWitnessDetects M ρ)\n",
+    "state": "preparing",
+    "target_digest": "484e0517a26bbd26fb82f9b9822520aa0fbfca37e78bbd75bde61366ceca209f"
+  },
+  "target_id": "proposition"
+}

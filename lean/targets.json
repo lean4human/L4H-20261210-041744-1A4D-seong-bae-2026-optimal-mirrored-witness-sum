@@ -24,6 +24,30 @@
           "value": "这个问题考察具有不同检测能力的两个最优见证算符能否检测到同一个态，同时保持其和的最优性。"
         }
       },
+      "review": {
+        "boundary_cases": "The first included dimension is 3. Differences use strict negative detection, so zero pairing is undetected. Density matrices have trace one, and positive subtraction excludes both zero scalar and zero matrix.",
+        "correspondence": {
+          "conclusion": "For each d ≥ 3 the target asks for W and M such that W, M and W + M are witnesses optimal under positive subtraction, and all three detection regions are nonempty.",
+          "correspondence": "The Lean matrix indices use the two tensor factors, the three optimality predicates share their definition, and the two difference clauses and the intersection clause are pointwise translations of the three nonempty sets.",
+          "definitions": "Eq. (1) gives Hermiticity and trace sign tests. The finite-dimensional product-vector test expresses separable-state nonnegativity. Density matrices are positive semidefinite of trace one, and Eq. (16) supplies the positive-subtraction criterion for optimality.",
+          "hypotheses": "The registered formulation uses two equal finite local complex dimensions with d ≥ 3. The pair must have incomparable, overlapping detection sets. Positive subtraction uses a strictly positive real scalar and a nonzero positive semidefinite operator.",
+          "reviewer": "site-review-0D_ZEnT4uuDrYcrXoV_c4-jmL2TniMyA5LlBmOF2c5s",
+          "scope": "Issue #20970 fixes the stronger uniform existence formulation. Its affirmative result answers the qualitative existence in item 2 for generalized mirroring. Fig. 11 motivates the detection regions, and the example in §V supplies witnesshood for its connecting sum.",
+          "source_statement": "In arXiv:2510.06863v2 §VI item 2, p. 21, Seong et al. ask whether two optimal entanglement witnesses can have another optimal witness as their generalized mirror connector in Eq. (79), p. 20."
+        },
+        "dependencies": "The frozen target imports Mathlib and spells out its own witness predicates. The source audit interprets the complex order on Hermitian expectations and uses the finite-dimensional convex description of separability. The fixed upstream theorem is used separately for the proof PR.",
+        "domains": "The finite complex space uses Fin d × Fin d as basis index. Local vectors are arbitrary functions Fin d → ℂ, d is natural, and the positive subtraction parameter is real.",
+        "evidence": {
+          "audit_sha256": "aef8065803192e38eb6b679081ca1953827bbf2bef92fabb0bf98482cab1a6c3",
+          "owner_pull_request": 1,
+          "proposal_sha256": "2e6a97ad7ca5fc00be8647cd7a8a6b8961933a1d0e2bde1cd2cedb8745e94768"
+        },
+        "nonvacuity": "At d = 3 and above the required pair must exist. Each witness detects a genuine density matrix, the three regions need explicit state witnesses, and the identity provides a nonzero eligible positive subtraction in every included dimension.",
+        "preparer": "site-publication-f8b1d1eb4b13666f106604d93f58efbb79debcb1",
+        "reviewer": "site-review-0D_ZEnT4uuDrYcrXoV_c4-jmL2TniMyA5LlBmOF2c5s",
+        "source_sha256": "edb0fe5bab06d2158cb0585b4d4c81c77686bb7e2a6aa07b0b3b4491b6ff9ff7",
+        "target_digest": "484e0517a26bbd26fb82f9b9822520aa0fbfca37e78bbd75bde61366ceca209f"
+      },
       "source": {
         "authors": [
           "Jiheon Seong",
@@ -38,7 +62,7 @@
         "revision": "f8b1d1eb4b13666f106604d93f58efbb79debcb1",
         "sha256": "edb0fe5bab06d2158cb0585b4d4c81c77686bb7e2a6aa07b0b3b4491b6ff9ff7"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "484e0517a26bbd26fb82f9b9822520aa0fbfca37e78bbd75bde61366ceca209f"
     }
   }
