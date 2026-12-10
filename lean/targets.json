@@ -9,5 +9,37 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-041744-1A4D-seong-bae-2026-optimal-mirrored-witness-sum",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Seong et al. ask whether two optimal entanglement witnesses can be mirrored through a third optimal witness. In the following formulation, the local dimensions are equal and the detection sets must overlap while each has a state outside the other. Prove or disprove that for every integer $d\\ge 3$ there are entanglement witnesses $W$ and $M$ on $\\mathbb{C}^d\\otimes\\mathbb{C}^d$ such that $W$, $M$ and $K=W+M$ are all optimal and\n\n$$D_W\\setminus D_M\\ne\\varnothing,\\qquad D_M\\setminus D_W\\ne\\varnothing,\\qquad D_W\\cap D_M\\ne\\varnothing.$$",
+          "title": "Seong et al.’s question on an optimal sum of mirrored entanglement witnesses",
+          "value": "The question asks whether two optimal witnesses with different detection capabilities can share a detected state and still have an optimal sum."
+        },
+        "zh": {
+          "statement": "Seong 等人问，两个最优纠缠见证算符能否通过第三个最优见证算符互为镜像。本题取两个局部空间维数相同，并要求两个检测集合有交集，且各自都有对方未检测到的态。证明或否证：对每个整数 $d\\ge 3$，在 $\\mathbb{C}^d\\otimes\\mathbb{C}^d$ 上都存在纠缠见证算符 $W$ 和 $M$，使得 $W$、$M$ 和 $K=W+M$ 均为最优，并且\n\n$$D_W\\setminus D_M\\ne\\varnothing,\\qquad D_M\\setminus D_W\\ne\\varnothing,\\qquad D_W\\cap D_M\\ne\\varnothing.$$",
+          "title": "Seong 等人关于镜像纠缠见证算符之和是否最优的问题",
+          "value": "这个问题考察具有不同检测能力的两个最优见证算符能否检测到同一个态，同时保持其和的最优性。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Jiheon Seong",
+          "Anindita Bera",
+          "Beatrix C. Hiesmayr",
+          "Dariusz Chruściński",
+          "Joonwoo Bae"
+        ],
+        "locator": "arXiv:2510.06863v2, §VI, “Open problems”, item 2, printed and PDF p. 21, referring to §V, Eq. (79), p. 20.",
+        "path": "README.md",
+        "prior_credit": "Seong, Bera, Hiesmayr, Chruściński and Bae introduce generalized mirroring in §V and give optimal witnesses with a common detected state whose sum is a witness. In §VI, item 2 they ask if the connecting witness can also be optimal. TrureTuring issue #20970 registers the equal-local-dimension formulation for every d ≥ 3 with incomparable and overlapping detection sets. The fixed MirroredOptimalWitnessSum.result proves this full formulation.",
+        "revision": "f8b1d1eb4b13666f106604d93f58efbb79debcb1",
+        "sha256": "edb0fe5bab06d2158cb0585b4d4c81c77686bb7e2a6aa07b0b3b4491b6ff9ff7"
+      },
+      "state": "preparing",
+      "target_digest": "484e0517a26bbd26fb82f9b9822520aa0fbfca37e78bbd75bde61366ceca209f"
+    }
+  }
 }
